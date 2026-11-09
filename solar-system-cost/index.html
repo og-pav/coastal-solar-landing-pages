@@ -9,6 +9,11 @@
 <link rel="icon" href="../images/logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.leadconnectorhq.com">
+<link rel="preconnect" href="https://stcdn.leadconnectorhq.com">
+<link rel="preconnect" href="https://stcdn.leadconnectorhq.com" crossorigin>
+<link rel="dns-prefetch" href="https://services.leadconnectorhq.com">
+<link rel="dns-prefetch" href="https://images.leadconnectorhq.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <!-- Google tag (gtag.js) -->
@@ -20,7 +25,7 @@
 
   gtag('config', 'AW-18285797349');
 </script>
-<script src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_c30e8f109f3b41e4b0a06d918ae654d5"></script>
+<script async src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_c30e8f109f3b41e4b0a06d918ae654d5"></script>
 <script>
 /* Conversion action labels. Google Ads > Goals > Conversions > pick the action
    > Tag setup > the snippet shows send_to: 'AW-18285797349/LABEL'.
@@ -117,6 +122,11 @@ h2{font-weight:600;font-size:24px;line-height:34px;letter-spacing:-0.24px;color:
 .form-card.embed h2{padding:16px 16px 0}
 .form-card.embed .intro{padding:0 16px}
 .hero .form-card.embed{margin-top:0}
+.form-wait{display:flex;align-items:center;gap:10px;margin:0 16px 16px;padding:12px 14px;background:#FFF6EA;border-left:3px solid var(--orange);color:var(--black);font-size:15px;line-height:22px;font-weight:500}
+.form-wait::before{content:"";flex:none;width:18px;height:18px;border:2px solid var(--orange);border-right-color:transparent;border-radius:50%;animation:form-spin .8s linear infinite}
+.form-wait[hidden]{display:none}
+@keyframes form-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.form-wait::before{animation:none}}
 
 /* Hero */
 .hero{position:relative;color:var(--white);background:#3C3C3C var(--hero-image) center/cover no-repeat;padding:128px 0 160px;overflow:hidden}
@@ -565,6 +575,81 @@ body{padding-bottom:80px}
 <section class="section white" id="quote">
   <div class="container">
     <div class="form-card" data-form-slot="main"></div>
+<script>
+(function(){
+  /* Quote form: LeadConnector inline embed (form kLBCl7AnenhFvoYT0Etn).
+     The iframe is built here, straight into the card that is showing (hero on desktop,
+     this section on mobile), so it starts loading as soon as the browser reaches this point.
+     It is not moved once loading, because moving an iframe makes it load again. */
+  var title = "Get My Fixed Price", intro = "Takes 60 seconds. Fixed price for your roof within 24 hours of the visit.";
+  var heroCard = document.querySelector(".hero-form .form-card");
+  var mainCard = document.querySelector("#quote .form-card");
+  var wide = window.matchMedia("(min-width:992px)");
+  [heroCard, mainCard].forEach(function(c){ if(c){ c.classList.add("embed"); c.innerHTML = '<h2>'+title+'</h2><p class="intro">'+intro+'</p>'; } });
+  function target(){ return (wide.matches && heroCard) ? heroCard : mainCard; }
+
+  var wait = document.createElement("p");
+  wait.className = "form-wait";
+  wait.setAttribute("role", "status");
+  wait.textContent = "Please wait while the form loads.";
+  var wrap = document.createElement("div");
+  wrap.className = "ghl-form";
+  /* form_embed.js moves an inline iframe into its own wrapper (another reload)
+     unless the iframe already sits in a div with this id. */
+  wrap.id = "inline-kLBCl7AnenhFvoYT0Etn-wrapper";
+  var frame = document.createElement("iframe");
+  var attrs = {
+    id: "inline-kLBCl7AnenhFvoYT0Etn", title: "Coastal Solar Solutions EMBED", loading: "eager",
+    style: "width:100%;height:100%;border:none;border-radius:8px",
+    "data-layout": "{'id':'INLINE'}", "data-trigger-type": "alwaysShow", "data-trigger-value": "",
+    "data-activation-type": "alwaysActivated", "data-activation-value": "",
+    "data-deactivation-type": "neverDeactivate", "data-deactivation-value": "",
+    "data-form-name": "Coastal Solar Solutions EMBED", "data-height": "1588",
+    "data-layout-iframe-id": "inline-kLBCl7AnenhFvoYT0Etn", "data-form-id": "kLBCl7AnenhFvoYT0Etn",
+    "data-cookie-consent": "true", "data-cookie-consent-provider": "auto"
+  };
+  for (var k in attrs) frame.setAttribute(k, attrs[k]);
+  /* form_embed.js keeps the iframe invisible until the form inside has started,
+     so the notice stays until the form can actually be seen. */
+  function shown(){ var cs = getComputedStyle(frame); return cs.visibility !== "hidden" && cs.opacity !== "0"; }
+  function done(){ wait.hidden = true; if (watch) watch.disconnect(); }
+  var loaded = false, watch = window.MutationObserver ? new MutationObserver(function(){ if (loaded && shown()) done(); }) : null;
+  if (watch) watch.observe(frame, { attributes: true, attributeFilter: ["style"] });
+  frame.addEventListener("load", function(){
+    loaded = true;
+    if (shown()) done();
+  });
+  wrap.appendChild(frame);
+  var t = target();
+  t.appendChild(wait);
+  t.appendChild(wrap);
+  frame.src = "https://api.leadconnectorhq.com/widget/form/kLBCl7AnenhFvoYT0Etn";
+
+  /* Only move the form if the layout switches (for example a tablet is rotated)
+     and the visitor is not typing in it. */
+  function move(){
+    var t = target();
+    if (!t || wrap.parentNode === t || document.activeElement === frame) return;
+    wait.hidden = false;
+    t.appendChild(wait);
+    t.appendChild(wrap);
+  }
+  if (wide.addEventListener) wide.addEventListener("change", move); else wide.addListener(move);
+
+  /* Quote buttons scroll to the form card, so the heading, the loading notice
+     and the top of the form sit just under the sticky header. */
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("[data-scroll]") : null;
+    if (!a) return;
+    var el = target();
+    if (!el) return;
+    e.preventDefault();
+    var head = document.querySelector(".header");
+    var y = el.getBoundingClientRect().top + window.pageYOffset - (head ? head.offsetHeight : 80) - 12;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  });
+})();
+</script>
   </div>
 </section>
 
@@ -616,63 +701,7 @@ body{padding-bottom:80px}
   <a class="btn secondary" href="tel:0485077614">Call Now</a>
 </div>
 
-<!-- GHL NATIVE FORM (LeadConnector inline embed). One iframe, moved between the hero card (desktop) and the quote section (mobile). -->
-<div id="ghl-form-holder" hidden>
-<div class="ghl-form">
-<iframe
-    src="https://api.leadconnectorhq.com/widget/form/kLBCl7AnenhFvoYT0Etn"
-    style="width:100%;height:100%;border:none;border-radius:8px"
-    id="inline-kLBCl7AnenhFvoYT0Etn"
-    data-layout="{'id':'INLINE'}"
-    data-trigger-type="alwaysShow"
-    data-trigger-value=""
-    data-activation-type="alwaysActivated"
-    data-activation-value=""
-    data-deactivation-type="neverDeactivate"
-    data-deactivation-value=""
-    data-form-name="Coastal Solar Solutions EMBED"
-    data-height="1588"
-    data-layout-iframe-id="inline-kLBCl7AnenhFvoYT0Etn"
-    data-form-id="kLBCl7AnenhFvoYT0Etn"
-    data-cookie-consent="true"
-    data-cookie-consent-provider="auto"
-    title="Coastal Solar Solutions EMBED"
-        >
-</iframe>
-</div>
-</div>
 <script src="https://link.msgsndr.com/js/form_embed.js"></script>
-
-<script>
-(function(){
-  /* The quote form is the LeadConnector inline embed (form kLBCl7AnenhFvoYT0Etn).
-     One iframe is placed in the hero card on desktop and in the quote section on mobile. */
-  var holder = document.getElementById("ghl-form-holder");
-  var formEl = holder.querySelector(".ghl-form");
-  var heroCard = document.querySelector(".hero-form .form-card");
-  var mainCard = document.querySelector('#quote .form-card');
-  var title = "Get My Fixed Price", intro = "Takes 60 seconds. Fixed price for your roof within 24 hours of the visit.";
-  [heroCard, mainCard].forEach(function(c){ if(c){ c.classList.add("embed"); c.innerHTML = '<h2>'+title+'</h2><p class="intro">'+intro+'</p>'; } });
-  function place(){
-    var wide = window.matchMedia("(min-width:992px)").matches;
-    var target = (wide && heroCard) ? heroCard : mainCard;
-    if(target && formEl.parentNode !== target) target.appendChild(formEl);
-  }
-  place();
-  window.addEventListener("resize", place);
-  holder.remove();
-
-  function scrollToForm(e){
-    e.preventDefault();
-    var wide = window.matchMedia("(min-width:992px)").matches;
-    var el = (wide && heroCard) ? heroCard : document.getElementById("quote");
-    if(!el) return;
-    var y = el.getBoundingClientRect().top + window.pageYOffset - 96;
-    window.scrollTo({top:y, behavior:"smooth"});
-  }
-  document.querySelectorAll("[data-scroll]").forEach(function(a){ a.addEventListener("click", scrollToForm); });
-})();
-</script>
 
 <script>
 /* Conversion firing. Lead fires from the LeadConnector iframe submit message
